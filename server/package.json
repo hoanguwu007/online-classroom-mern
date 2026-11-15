@@ -1,0 +1,23 @@
+{
+  "name": "online-classroom-backend",
+  "version": "1.0.0",
+  "description": "Backend API cho Hệ thống Lớp học Trực tuyến (Online Classroom) - MERN Stack",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "seed": "node src/seed.js"
+  },
+  "keywords": ["mern", "express", "mongodb", "classroom", "education"],
+  "author": "Vũ Hoàng Anh - 1822040470",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.4.1",
+    "multer": "^1.4.5-lts.1"
+  }
+}
