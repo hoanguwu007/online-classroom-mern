@@ -16,30 +16,35 @@ Nền tảng học tập trực tuyến xây dựng bằng **MongoDB, Express.js
 
 Yêu cầu máy đã cài **Node.js** và **MongoDB** đang chạy tại `mongodb://127.0.0.1:27017`.
 
-### 1. Tạo file môi trường Backend
-Tạo file `server/.env` (tham khảo `server/.env.example`):
+> *(Lưu ý: Lần đầu khởi chạy Backend khi MongoDB trống sẽ tự động tạo dữ liệu mẫu cho các collection `Users`, `Courses`, `Lessons`, `Assignments`, `Enrollments`, `Submissions`; mọi dữ liệu mới tạo sau đó được lưu bền vững qua các lần chạy tiếp theo.)*
+
+### Cách 1: Khởi chạy nhanh bằng file `.bat` (trên Windows)
+1. Nhấp đúp vào **`1_Chay_Backend.bat`** (tự cài đặt thư viện nếu thiếu, nạp dữ liệu mẫu lần đầu và chạy Backend tại `http://localhost:5000`).
+2. Nhấp đúp vào **`2_Chay_Frontend.bat`** (tự cài đặt thư viện nếu thiếu và chạy Frontend tại `http://localhost:3000`).
+3. Mở trình duyệt truy cập: **`http://localhost:3000`**.
+
+### Cách 2: Khởi chạy thủ công bằng Terminal (`npm install` & `npm start`)
+
+1. Tạo file `server/.env` (tham khảo `server/.env.example`):
 ```env
 PORT=5000
 MONGODB_URI=mongodb://127.0.0.1:27017/online_classroom_db
 JWT_SECRET=your_jwt_secret_key
 ```
 
-### 2. Chạy Backend
+2. Khởi chạy **Backend** (`http://localhost:5000`):
 ```bash
 cd server
 npm install
 npm start
 ```
-Backend chạy tại: `http://localhost:5000` *(Lần đầu khởi chạy khi MongoDB trống sẽ tự động tạo dữ liệu mẫu; mọi dữ liệu thêm/sửa về sau được lưu bền vững trong MongoDB. Dùng `npm run seed` nếu muốn khôi phục dữ liệu mẫu ban đầu).*
 
-### 3. Chạy Frontend
-Mở một terminal mới:
+3. Mở terminal mới, khởi chạy **Frontend** (`http://localhost:3000`):
 ```bash
 cd client
 npm install
 npm start
 ```
-Frontend chạy tại: `http://localhost:3000`
 
 ## Tài khoản dùng thử
 | Vai trò | Email | Mật khẩu |
