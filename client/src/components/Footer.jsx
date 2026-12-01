@@ -33,7 +33,7 @@ const Footer = () => {
                 <span className="text-stone-300 hidden sm:inline">•</span>
                 <span>
                   <strong className="text-stone-800">Phạm La Chí Bảo</strong>{' '}
-                  <span className="text-amber-700 font-semibold">(1822040364)</span>
+                  <span className="text-teal-700 font-semibold">(1822040364)</span>
                 </span>
               </div>
             </div>
