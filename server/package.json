@@ -9,7 +9,7 @@
     "seed": "node src/seed.js"
   },
   "keywords": ["mern", "express", "mongodb", "classroom", "education"],
-  "author": "Vũ Hoàng Anh - 1822040470",
+  "author": "Vũ Hoàng Anh (1822040470) & Phạm La Chí Bảo (1822040364)",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^2.4.3",

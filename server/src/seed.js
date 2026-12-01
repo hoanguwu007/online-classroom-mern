@@ -49,11 +49,11 @@ const seedData = async () => {
     });
 
     const student2 = await User.create({
-      name: 'Trần Thị Mai',
-      email: 'maitran@gmail.com',
+      name: 'Phạm La Chí Bảo',
+      email: 'baopham@classroom.edu.vn',
       password: '123456',
       role: 'student',
-      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150',
     });
 
     console.log('[Seed] Đã tạo thành công 4 người dùng mẫu');
@@ -198,7 +198,8 @@ const seedData = async () => {
     console.log(' Tài khoản kiểm thử:');
     console.log(' 1. Admin:   admin@classroom.edu.vn   / 123456');
     console.log(' 2. Teacher: teacher@classroom.edu.vn / 123456');
-    console.log(' 3. Student: student@classroom.edu.vn / 123456 (Vũ Hoàng Anh)');
+    console.log(' 3. Student 1: student@classroom.edu.vn / 123456 (Vũ Hoàng Anh - 1822040470)');
+    console.log(' 4. Student 2: baopham@classroom.edu.vn / 123456 (Phạm La Chí Bảo - 1822040364)');
     console.log('--------------------------------------------------');
 
     process.exit(0);

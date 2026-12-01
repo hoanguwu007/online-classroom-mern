@@ -4,7 +4,7 @@ color 0A
 echo ========================================================
 echo   HE THONG LOP HOC TRUC TUYEN (ONLINE CLASSROOM)
 echo   KHOI CHAY GIAO DIEN NGUOI DUNG (REACT + VITE)
-echo   Sinh vien: Vu Hoang Anh - MSSV: 1822040470
+echo   Nhom thuc hien: Vu Hoang Anh (1822040470) - Pham La Chi Bao (1822040364)
 echo ========================================================
 echo.
 cd /d "%~dp0client"

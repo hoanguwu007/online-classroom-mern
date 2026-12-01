@@ -1,13 +1,12 @@
 # HỆ THỐNG LỚP HỌC TRỰC TUYẾN (ONLINE CLASSROOM) - MERN STACK
 > **ĐỀ TIỂU LUẬN CUỐI KỲ - MÔN LẬP TRÌNH WEB (MERN STACK)**  
-> **Trường Đại học Công nghệ Đồng Nai (DNTU)**  
-> **Khoa Công nghệ Thông tin – Truyền thông**
+
 
 ---
 
-## THÔNG TIN SINH VIÊN
-* **Họ và tên:** Vũ Hoàng Anh
-* **Mã số sinh viên (MSSV):** 1822040470
+## THÔNG TIN NHÓM SINH VIÊN THỰC HIỆN
+* **Thành viên 1 (Nhóm trưởng):** Vũ Hoàng Anh — **MSSV:** `1822040470`
+* **Thành viên 2:** Phạm La Chí Bảo — **MSSV:** `1822040364`
 * **GitHub Repository:** [https://github.com/hoanguwu007](https://github.com/hoanguwu007)
 * **Công nghệ sử dụng:** MERN Stack (MongoDB, Express.js, React.js, Node.js), JWT, Tailwind CSS.
 
@@ -105,7 +104,8 @@ Hệ thống đã tích hợp sẵn tính năng **Đăng nhập nhanh 1-Click** 
 | :--- | :--- | :--- | :--- |
 | **Quản trị viên (Admin)** | `admin@classroom.edu.vn` | `123456` | Toàn quyền quản trị tài khoản, khóa tài khoản, giám sát hệ thống |
 | **Giảng viên (Teacher)** | `teacher@classroom.edu.vn` | `123456` | ThS. Nguyễn Văn A - Quản lý lớp học, thêm bài học, chấm điểm |
-| **Sinh viên (Student)** | `student@classroom.edu.vn` | `123456` | Vũ Hoàng Anh (1822040470) - Ghi danh học, làm bài tập, xem điểm |
+| **Sinh viên 1 (Student)** | `student@classroom.edu.vn` | `123456` | Vũ Hoàng Anh (1822040470) - Ghi danh học, làm bài tập, xem điểm |
+| **Sinh viên 2 (Student)** | `baopham@classroom.edu.vn` | `123456` | Phạm La Chí Bảo (1822040364) - Ghi danh học, làm bài tập, xem điểm |
 
 ---
 
@@ -118,25 +118,6 @@ Hệ thống đã tích hợp sẵn tính năng **Đăng nhập nhanh 1-Click** 
 4. Nhấp đúp chuột vào file `2_Chay_Frontend.bat` để khởi động giao diện người dùng (chạy tại `http://localhost:3000`).
 5. Mở trình duyệt web truy cập: **`http://localhost:3000`**.
 
----
-
-### Cách 2: Khởi chạy thủ công bằng dòng lệnh Terminal
-
-#### Bước 1: Khởi động Backend
-```bash
-cd server
-npm install
-node src/seed.js    # Nạp dữ liệu tài khoản và khóa học mẫu
-npm run dev         # Khởi động Backend tại port 5000
-```
-
-#### Bước 2: Khởi động Frontend
-Mở một cửa sổ Terminal mới:
-```bash
-cd client
-npm install
-npm run dev         # Khởi động React Vite tại port 3000
-```
 
 ---
 
@@ -184,9 +165,3 @@ npm run dev         # Khởi động React Vite tại port 3000
 * `DELETE /api/admin/users/:id`: Xóa tài khoản người dùng khỏi hệ thống.
 
 ---
-
-## 7. LIÊN HỆ & BẢN QUYỀN
-* **Tác giả:** Vũ Hoàng Anh
-* **MSSV:** 1822040470
-* **Khoa Công nghệ Thông tin – Truyền thông, Trường Đại học Công nghệ Đồng Nai (DNTU)**
-* **Môn học:** Phát triển ứng dụng Web (MERN Stack)

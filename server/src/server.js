@@ -33,7 +33,10 @@ app.use('/api/admin', require('./routes/adminRoutes'));
 app.get('/', (req, res) => {
   res.json({
     message: 'Chào mừng bạn đến với API Hệ thống Lớp học Trực tuyến (Online Classroom)',
-    author: 'Vũ Hoàng Anh - MSSV: 1822040470',
+    authors: [
+      'Vũ Hoàng Anh - MSSV: 1822040470',
+      'Phạm La Chí Bảo - MSSV: 1822040364',
+    ],
     version: '1.0.0',
     status: 'Running',
   });
@@ -61,6 +64,6 @@ app.listen(PORT, () => {
   console.log(`=======================================================`);
   console.log(` Máy chủ Online Classroom đang chạy trên cổng ${PORT}`);
   console.log(` API Endpoint: http://localhost:${PORT}/api`);
-  console.log(` Tác giả: Vũ Hoàng Anh - MSSV: 1822040470`);
+  console.log(` Nhóm thực hiện: Vũ Hoàng Anh (1822040470) & Phạm La Chí Bảo (1822040364)`);
   console.log(`=======================================================`);
 });

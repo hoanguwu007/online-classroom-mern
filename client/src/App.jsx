@@ -20,7 +20,7 @@ function App() {
   return (
     <Router>
       <AuthProvider>
-        <div className="flex flex-col min-h-screen bg-slate-50">
+        <div className="flex flex-col min-h-screen bg-[#FAF8F5] text-stone-800">
           <Navbar />
           <main className="flex-1">
             <Routes>

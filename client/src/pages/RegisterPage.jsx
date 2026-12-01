@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { UserPlus, Mail, Lock, User, GraduationCap, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { UserPlus, Mail, Lock, User, GraduationCap, AlertCircle, Sparkles } from 'lucide-react';
 
 const RegisterPage = () => {
   const [formData, setFormData] = useState({
@@ -50,38 +50,57 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="min-h-[80vh] flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="flex justify-center">
-          <div className="bg-indigo-600 p-3 rounded-2xl text-white shadow-lg shadow-indigo-200">
-            <GraduationCap className="h-10 w-10" />
+    <div className="min-h-[82vh] flex items-center justify-center py-10 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl w-full bg-white rounded-3xl shadow-sm border border-stone-200 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        {/* Left Editorial Panel */}
+        <div className="md:col-span-5 bg-[#11423F] text-white p-8 flex flex-col justify-between">
+          <div className="space-y-4">
+            <div className="inline-flex bg-white/10 p-3 rounded-2xl text-amber-200 border border-white/10">
+              <GraduationCap className="h-8 w-8" />
+            </div>
+            <h2 className="font-serif text-2xl font-bold leading-snug">
+              Khởi đầu hành trình <br /> tri thức cùng DNTU
+            </h2>
+            <p className="text-xs text-stone-200/85 leading-relaxed">
+              Đăng ký tài khoản Sinh viên để tham gia các lớp học trực tuyến, hoặc Giảng viên để mở lớp và chia sẻ tài liệu giảng dạy.
+            </p>
+          </div>
+
+          <div className="mt-8 pt-6 border-t border-white/10 space-y-2 text-xs text-stone-300">
+            <div className="flex items-center space-x-2 text-amber-200 font-medium">
+              <Sparkles className="h-4 w-4" />
+              <span>Miễn phí cho Sinh viên &amp; Giảng viên</span>
+            </div>
+            <p className="text-[11px] text-stone-300/80">
+              Phát triển bởi Vũ Hoàng Anh &amp; Phạm La Chí Bảo
+            </p>
           </div>
         </div>
-        <h2 className="mt-4 text-center text-2xl font-extrabold text-slate-900">
-          Tạo tài khoản mới
-        </h2>
-        <p className="mt-1 text-center text-sm text-slate-500">
-          Tham gia hệ thống học tập trực tuyến DNTU Classroom
-        </p>
-      </div>
 
-      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-6 shadow-sm border border-slate-200 rounded-2xl sm:px-10">
+        {/* Right Form Panel */}
+        <div className="md:col-span-7 p-8 sm:p-10">
+          <div className="mb-5">
+            <h1 className="font-serif text-2xl font-bold text-stone-900">Tạo tài khoản mới</h1>
+            <p className="text-xs text-stone-500 mt-1">
+              Điền thông tin cá nhân và chọn vai trò tham gia
+            </p>
+          </div>
+
           {error && (
-            <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 flex items-center space-x-2 text-rose-700 text-sm">
+            <div className="mb-4 p-3 rounded-2xl bg-rose-50 border border-rose-200 flex items-center space-x-2 text-rose-700 text-sm">
               <AlertCircle className="h-5 w-5 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
-          <form className="space-y-4" onSubmit={handleSubmit}>
+          <form className="space-y-3.5" onSubmit={handleSubmit}>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-semibold text-stone-700 mb-1">
                 Họ và Tên
               </label>
-              <div className="relative rounded-xl shadow-xs">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                  <User className="h-5 w-5" />
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+                  <User className="h-4 w-4" />
                 </div>
                 <input
                   type="text"
@@ -89,19 +108,19 @@ const RegisterPage = () => {
                   required
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="Nguyễn Văn A"
-                  className="block w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  placeholder="Phạm La Chí Bảo"
+                  className="block w-full pl-10 pr-3 py-2.5 bg-[#FAF8F5] border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 focus:bg-white transition"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-semibold text-stone-700 mb-1">
                 Địa chỉ Email
               </label>
-              <div className="relative rounded-xl shadow-xs">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                  <Mail className="h-5 w-5" />
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+                  <Mail className="h-4 w-4" />
                 </div>
                 <input
                   type="email"
@@ -109,22 +128,22 @@ const RegisterPage = () => {
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="name@example.com"
-                  className="block w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  placeholder="name@classroom.edu.vn"
+                  className="block w-full pl-10 pr-3 py-2.5 bg-[#FAF8F5] border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 focus:bg-white transition"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-semibold text-stone-700 mb-1">
                 Bạn tham gia với vai trò:
               </label>
               <div className="grid grid-cols-2 gap-3">
                 <label
-                  className={`flex items-center justify-center p-3 border rounded-xl cursor-pointer text-sm font-medium transition ${
+                  className={`flex items-center justify-center p-2.5 border rounded-xl cursor-pointer text-sm font-semibold transition ${
                     formData.role === 'student'
-                      ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
-                      : 'border-slate-200 hover:bg-slate-50 text-slate-700'
+                      ? 'border-teal-700 bg-teal-50 text-teal-800'
+                      : 'border-stone-200 hover:bg-stone-50 text-stone-600'
                   }`}
                 >
                   <input
@@ -138,10 +157,10 @@ const RegisterPage = () => {
                   <span>Sinh viên</span>
                 </label>
                 <label
-                  className={`flex items-center justify-center p-3 border rounded-xl cursor-pointer text-sm font-medium transition ${
+                  className={`flex items-center justify-center p-2.5 border rounded-xl cursor-pointer text-sm font-semibold transition ${
                     formData.role === 'teacher'
-                      ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
-                      : 'border-slate-200 hover:bg-slate-50 text-slate-700'
+                      ? 'border-amber-600 bg-amber-50 text-amber-800'
+                      : 'border-stone-200 hover:bg-stone-50 text-stone-600'
                   }`}
                 >
                   <input
@@ -157,50 +176,52 @@ const RegisterPage = () => {
               </div>
             </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
-                Mật khẩu (tối thiểu 6 ký tự)
-              </label>
-              <div className="relative rounded-xl shadow-xs">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                  <Lock className="h-5 w-5" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-semibold text-stone-700 mb-1">
+                  Mật khẩu (tối thiểu 6 ký tự)
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+                    <Lock className="h-4 w-4" />
+                  </div>
+                  <input
+                    type="password"
+                    name="password"
+                    required
+                    value={formData.password}
+                    onChange={handleChange}
+                    placeholder="••••••••"
+                    className="block w-full pl-10 pr-3 py-2.5 bg-[#FAF8F5] border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 focus:bg-white transition"
+                  />
                 </div>
-                <input
-                  type="password"
-                  name="password"
-                  required
-                  value={formData.password}
-                  onChange={handleChange}
-                  placeholder="••••••••"
-                  className="block w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-                />
               </div>
-            </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
-                Xác nhận Mật khẩu
-              </label>
-              <div className="relative rounded-xl shadow-xs">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                  <Lock className="h-5 w-5" />
+              <div>
+                <label className="block text-xs font-semibold text-stone-700 mb-1">
+                  Xác nhận Mật khẩu
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-400">
+                    <Lock className="h-4 w-4" />
+                  </div>
+                  <input
+                    type="password"
+                    name="confirmPassword"
+                    required
+                    value={formData.confirmPassword}
+                    onChange={handleChange}
+                    placeholder="••••••••"
+                    className="block w-full pl-10 pr-3 py-2.5 bg-[#FAF8F5] border border-stone-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 focus:bg-white transition"
+                  />
                 </div>
-                <input
-                  type="password"
-                  name="confirmPassword"
-                  required
-                  value={formData.confirmPassword}
-                  onChange={handleChange}
-                  placeholder="••••••••"
-                  className="block w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-                />
               </div>
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex justify-center items-center space-x-2 py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition disabled:opacity-50"
+              className="w-full flex justify-center items-center space-x-2 py-3 px-4 rounded-xl shadow-xs text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 transition disabled:opacity-50 mt-2"
             >
               {loading ? (
                 <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
@@ -213,9 +234,9 @@ const RegisterPage = () => {
             </button>
           </form>
 
-          <div className="mt-6 text-center text-sm text-slate-600">
+          <div className="mt-5 text-center text-sm text-stone-600">
             Đã có tài khoản?{' '}
-            <Link to="/login" className="font-semibold text-indigo-600 hover:text-indigo-500">
+            <Link to="/login" className="font-semibold text-teal-700 hover:text-teal-800">
               Đăng nhập ngay
             </Link>
           </div>
