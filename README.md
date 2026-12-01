@@ -118,6 +118,35 @@ Hệ thống đã tích hợp sẵn tính năng **Đăng nhập nhanh 1-Click** 
 4. Nhấp đúp chuột vào file `2_Chay_Frontend.bat` để khởi động giao diện người dùng (chạy tại `http://localhost:3000`).
 5. Mở trình duyệt web truy cập: **`http://localhost:3000`**.
 
+### Cách 2: Khởi chạy thủ công bằng Terminal (npm install & npm start)
+
+#### Bước 1: Cấu hình biến môi trường Backend
+Tạo file `server/.env` dựa trên `server/.env.example`:
+```env
+PORT=5000
+MONGODB_URI=mongodb://127.0.0.1:27017/online_classroom_db
+JWT_SECRET=your_jwt_secret_key_here
+NODE_ENV=development
+```
+
+#### Bước 2: Cài đặt thư viện, nạp dữ liệu mẫu và khởi chạy Backend
+```bash
+cd server
+npm install
+npm run seed
+npm start
+```
+Backend sẽ chạy tại `http://localhost:5000`.
+
+#### Bước 3: Cài đặt thư viện và khởi chạy Frontend
+Mở một Terminal mới:
+```bash
+cd client
+npm install
+npm start
+```
+Frontend sẽ chạy tại `http://localhost:3000`.
+
 
 ---
 
