@@ -28,10 +28,9 @@ JWT_SECRET=your_jwt_secret_key
 ```bash
 cd server
 npm install
-npm run seed
 npm start
 ```
-Backend chạy tại: `http://localhost:5000`
+Backend chạy tại: `http://localhost:5000` *(Lần đầu khởi chạy khi MongoDB trống sẽ tự động tạo dữ liệu mẫu; mọi dữ liệu thêm/sửa về sau được lưu bền vững trong MongoDB. Dùng `npm run seed` nếu muốn khôi phục dữ liệu mẫu ban đầu).*
 
 ### 3. Chạy Frontend
 Mở một terminal mới:

@@ -3,12 +3,10 @@ const cors = require('cors');
 const path = require('path');
 const dotenv = require('dotenv');
 const connectDB = require('./config/db');
+const { seedIfEmpty } = require('./config/seedData');
 
 // Load environment variables
 dotenv.config();
-
-// Connect to MongoDB
-connectDB();
 
 const app = express();
 
@@ -60,10 +58,18 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`=======================================================`);
-  console.log(` Máy chủ Online Classroom đang chạy trên cổng ${PORT}`);
-  console.log(` API Endpoint: http://localhost:${PORT}/api`);
-  console.log(` Nhóm thực hiện: Vũ Hoàng Anh (1822040470) & Phạm La Chí Bảo (1822040364)`);
-  console.log(`=======================================================`);
-});
+
+const startServer = async () => {
+  await connectDB();
+  await seedIfEmpty();
+
+  app.listen(PORT, () => {
+    console.log(`=======================================================`);
+    console.log(` Máy chủ Online Classroom đang chạy trên cổng ${PORT}`);
+    console.log(` API Endpoint: http://localhost:${PORT}/api`);
+    console.log(` Nhóm thực hiện: Vũ Hoàng Anh (1822040470) & Phạm La Chí Bảo (1822040364)`);
+    console.log(`=======================================================`);
+  });
+};
+
+startServer();
