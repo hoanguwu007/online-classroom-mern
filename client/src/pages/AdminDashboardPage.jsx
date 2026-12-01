@@ -20,19 +20,24 @@ const AdminDashboardPage = () => {
   const [courses, setCourses] = useState([]);
   const [userKeyword, setUserKeyword] = useState('');
   const [roleFilter, setRoleFilter] = useState('all');
+  const [courseCategoryFilter, setCourseCategoryFilter] = useState('Tất cả');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
   useEffect(() => {
     fetchAdminData();
-  }, [roleFilter]);
+  }, [roleFilter, courseCategoryFilter]);
 
   const fetchAdminData = async () => {
     try {
+      const courseUrl =
+        courseCategoryFilter && courseCategoryFilter !== 'Tất cả'
+          ? `/courses?category=${encodeURIComponent(courseCategoryFilter)}`
+          : '/courses';
       const [resStats, resUsers, resCourses] = await Promise.all([
         API.get('/admin/stats'),
         API.get(`/admin/users?role=${roleFilter}&keyword=${encodeURIComponent(userKeyword)}`),
-        API.get('/courses'),
+        API.get(courseUrl),
       ]);
 
       if (resStats.data.success) setStats(resStats.data.stats);
@@ -96,6 +101,21 @@ const AdminDashboardPage = () => {
       }
     } catch (err) {
       setError(err.response?.data?.message || 'Lỗi xóa khóa học');
+    }
+  };
+
+  const handleToggleCourseStatus = async (course) => {
+    const newStatus = course.status === 'open' ? 'closed' : 'open';
+    try {
+      const res = await API.put(`/courses/${course._id}`, { status: newStatus });
+      if (res.data.success) {
+        setMessage(
+          newStatus === 'open' ? 'Đã mở lại khóa học thành công' : 'Đã đóng khóa học thành công'
+        );
+        fetchAdminData();
+      }
+    } catch (err) {
+      setError(err.response?.data?.message || 'Lỗi cập nhật trạng thái khóa học');
     }
   };
 
@@ -286,10 +306,24 @@ const AdminDashboardPage = () => {
 
       {/* SECTION 2: SYSTEM COURSES MANAGEMENT */}
       <div className="bg-white rounded-3xl border border-stone-200 shadow-xs p-6 space-y-6">
-        <h2 className="font-serif text-lg font-bold text-stone-900 flex items-center space-x-2">
-          <BookOpen className="h-5 w-5 text-amber-600" />
-          <span>Quản lý Khóa học Hệ thống ({courses.length})</span>
-        </h2>
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <h2 className="font-serif text-lg font-bold text-stone-900 flex items-center space-x-2">
+            <BookOpen className="h-5 w-5 text-amber-600" />
+            <span>Quản lý Khóa học Hệ thống ({courses.length})</span>
+          </h2>
+
+          <select
+            value={courseCategoryFilter}
+            onChange={(e) => setCourseCategoryFilter(e.target.value)}
+            className="p-2 text-xs bg-[#FAF8F5] border border-stone-200 rounded-xl focus:ring-2 focus:ring-teal-600"
+          >
+            <option value="Tất cả">Tất cả danh mục</option>
+            <option value="Công nghệ thông tin">Công nghệ thông tin</option>
+            <option value="Khoa học máy tính">Khoa học máy tính</option>
+            <option value="Thiết kế đồ họa">Thiết kế đồ họa</option>
+            <option value="Kinh tế">Kinh tế</option>
+          </select>
+        </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
@@ -315,15 +349,17 @@ const AdminDashboardPage = () => {
                   </td>
                   <td className="py-3.5 px-4 font-semibold text-stone-700">{c.studentCount || 0}</td>
                   <td className="py-3.5 px-4">
-                    <span
-                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+                    <button
+                      onClick={() => handleToggleCourseStatus(c)}
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition ${
                         c.status === 'open'
-                          ? 'bg-emerald-50 text-emerald-700'
-                          : 'bg-rose-50 text-rose-700'
+                          ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                          : 'bg-rose-50 text-rose-700 hover:bg-rose-100'
                       }`}
+                      title="Bấm để Đóng/Mở khóa học"
                     >
                       {c.status === 'open' ? 'Mở' : 'Đóng'}
-                    </span>
+                    </button>
                   </td>
                   <td className="py-3.5 px-4 text-right">
                     <button

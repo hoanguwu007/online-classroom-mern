@@ -10,6 +10,7 @@ import {
   CheckCircle,
   AlertCircle,
   Award,
+  Pencil,
   X,
 } from 'lucide-react';
 
@@ -22,6 +23,7 @@ const TeacherDashboardPage = () => {
 
   // Modals state
   const [showCreateCourseModal, setShowCreateCourseModal] = useState(false);
+  const [showEditCourseModal, setShowEditCourseModal] = useState(false);
   const [showLessonModal, setShowLessonModal] = useState(false);
   const [showAssignmentModal, setShowAssignmentModal] = useState(false);
   const [showGradingModal, setShowGradingModal] = useState(false);
@@ -35,6 +37,7 @@ const TeacherDashboardPage = () => {
     category: 'Công nghệ thông tin',
     level: 'Cơ bản',
     thumbnail: '',
+    status: 'open',
   });
 
   const [lessonForm, setLessonForm] = useState({
@@ -52,6 +55,7 @@ const TeacherDashboardPage = () => {
     file: null,
   });
 
+  const [courseAssignments, setCourseAssignments] = useState([]);
   const [selectedAssignment, setSelectedAssignment] = useState(null);
   const [submissionsList, setSubmissionsList] = useState([]);
   const [enrolledStudents, setEnrolledStudents] = useState([]);
@@ -88,11 +92,40 @@ const TeacherDashboardPage = () => {
           category: 'Công nghệ thông tin',
           level: 'Cơ bản',
           thumbnail: '',
+          status: 'open',
         });
         fetchTeacherCourses();
       }
     } catch (err) {
       setError(err.response?.data?.message || 'Lỗi khi tạo khóa học');
+    }
+  };
+
+  const handleOpenEditCourse = (course) => {
+    setActiveCourse(course);
+    setCourseForm({
+      title: course.title || '',
+      description: course.description || '',
+      category: course.category || 'Công nghệ thông tin',
+      level: course.level || 'Cơ bản',
+      thumbnail: course.thumbnail || '',
+      status: course.status || 'open',
+    });
+    setShowEditCourseModal(true);
+  };
+
+  const handleUpdateCourse = async (e) => {
+    e.preventDefault();
+    if (!activeCourse) return;
+    try {
+      const res = await API.put(`/courses/${activeCourse._id}`, courseForm);
+      if (res.data.success) {
+        setMessage('Cập nhật thông tin khóa học thành công!');
+        setShowEditCourseModal(false);
+        fetchTeacherCourses();
+      }
+    } catch (err) {
+      setError(err.response?.data?.message || 'Lỗi khi cập nhật khóa học');
     }
   };
 
@@ -169,10 +202,12 @@ const TeacherDashboardPage = () => {
     try {
       const resAssignments = await API.get(`/assignments/course/${course._id}`);
       if (resAssignments.data.success && resAssignments.data.assignments.length > 0) {
-        const firstAssignment = resAssignments.data.assignments[0];
-        setSelectedAssignment(firstAssignment);
-        fetchSubmissions(firstAssignment._id);
+        const list = resAssignments.data.assignments;
+        setCourseAssignments(list);
+        setSelectedAssignment(list[0]);
+        fetchSubmissions(list[0]._id);
       } else {
+        setCourseAssignments([]);
         setSelectedAssignment(null);
         setSubmissionsList([]);
       }
@@ -380,13 +415,24 @@ const TeacherDashboardPage = () => {
                     <span>DS Sinh viên</span>
                   </button>
 
-                  <button
-                    onClick={() => handleDeleteCourse(course._id)}
-                    className="p-2 text-stone-400 hover:text-rose-600 rounded-full transition ml-auto"
-                    title="Xóa khóa học"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
+                  <div className="flex items-center space-x-1 ml-auto">
+                    <button
+                      onClick={() => handleOpenEditCourse(course)}
+                      className="px-3 py-1.5 bg-stone-100 hover:bg-teal-50 text-stone-600 hover:text-teal-800 text-xs font-semibold rounded-full transition flex items-center space-x-1"
+                      title="Chỉnh sửa khóa học"
+                    >
+                      <Pencil className="h-3.5 w-3.5" />
+                      <span>Sửa</span>
+                    </button>
+
+                    <button
+                      onClick={() => handleDeleteCourse(course._id)}
+                      className="p-2 text-stone-400 hover:text-rose-600 rounded-full transition"
+                      title="Xóa khóa học"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -394,23 +440,29 @@ const TeacherDashboardPage = () => {
         </div>
       )}
 
-      {/* MODAL: TẠO KHÓA HỌC */}
-      {showCreateCourseModal && (
+      {/* MODAL: TẠO / CHỈNH SỬA KHÓA HỌC */}
+      {(showCreateCourseModal || showEditCourseModal) && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-xl border border-stone-200">
             <div className="flex justify-between items-center pb-2 border-b border-stone-100">
               <h3 className="font-serif font-bold text-base text-stone-900">
-                Tạo khóa học / Lớp học mới
+                {showEditCourseModal ? 'Cập nhật thông tin khóa học' : 'Tạo khóa học / Lớp học mới'}
               </h3>
               <button
-                onClick={() => setShowCreateCourseModal(false)}
+                onClick={() => {
+                  setShowCreateCourseModal(false);
+                  setShowEditCourseModal(false);
+                }}
                 className="text-stone-400 hover:text-stone-600"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateCourse} className="space-y-3">
+            <form
+              onSubmit={showEditCourseModal ? handleUpdateCourse : handleCreateCourse}
+              className="space-y-3"
+            >
               <div>
                 <label className="block text-xs font-semibold text-stone-700 mb-1">Tên khóa học</label>
                 <input
@@ -463,6 +515,20 @@ const TeacherDashboardPage = () => {
                 </div>
               </div>
 
+              {showEditCourseModal && (
+                <div>
+                  <label className="block text-xs font-semibold text-stone-700 mb-1">Trạng thái lớp học</label>
+                  <select
+                    value={courseForm.status}
+                    onChange={(e) => setCourseForm({ ...courseForm, status: e.target.value })}
+                    className="w-full p-2.5 bg-[#FAF8F5] border border-stone-200 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-teal-600"
+                  >
+                    <option value="open">Đang mở ghi danh</option>
+                    <option value="closed">Đã đóng ghi danh</option>
+                  </select>
+                </div>
+              )}
+
               <div>
                 <label className="block text-xs font-semibold text-stone-700 mb-1">
                   Link Ảnh Bìa (Thumbnail)
@@ -479,7 +545,10 @@ const TeacherDashboardPage = () => {
               <div className="flex justify-end space-x-2 pt-2">
                 <button
                   type="button"
-                  onClick={() => setShowCreateCourseModal(false)}
+                  onClick={() => {
+                    setShowCreateCourseModal(false);
+                    setShowEditCourseModal(false);
+                  }}
                   className="px-4 py-2 border border-stone-200 text-stone-600 text-xs font-semibold rounded-full hover:bg-stone-50"
                 >
                   Hủy
@@ -488,7 +557,7 @@ const TeacherDashboardPage = () => {
                   type="submit"
                   className="px-5 py-2 bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold rounded-full shadow-xs"
                 >
-                  Lưu Khóa Học
+                  {showEditCourseModal ? 'Cập Nhật' : 'Lưu Khóa Học'}
                 </button>
               </div>
             </form>
@@ -687,6 +756,31 @@ const TeacherDashboardPage = () => {
                 <X className="h-5 w-5" />
               </button>
             </div>
+
+            {courseAssignments.length > 0 && (
+              <div className="flex items-center space-x-3 bg-[#FAF8F5] p-3 rounded-2xl border border-stone-200">
+                <label className="text-xs font-semibold text-stone-700 shrink-0">
+                  Chọn bài tập:
+                </label>
+                <select
+                  value={selectedAssignment?._id || ''}
+                  onChange={(e) => {
+                    const found = courseAssignments.find((a) => a._id === e.target.value);
+                    if (found) {
+                      setSelectedAssignment(found);
+                      fetchSubmissions(found._id);
+                    }
+                  }}
+                  className="flex-1 p-2 text-xs bg-white border border-stone-200 rounded-xl focus:ring-2 focus:ring-teal-600"
+                >
+                  {courseAssignments.map((a) => (
+                    <option key={a._id} value={a._id}>
+                      {a.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             {submissionsList.length === 0 ? (
               <p className="text-center py-8 text-xs text-stone-500 italic">
